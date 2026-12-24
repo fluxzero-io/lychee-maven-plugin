@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.34](https://github.com/fluxzero-io/lychee-maven-plugin/compare/lychee-maven-plugin-v0.2.33...lychee-maven-plugin-v0.2.34) (2026-12-24)
+
+
+### Dependencies
+
+* update actions/upload-pages-artifact from v5.0.0 to v5.0.1 ([9316573](https://github.com/fluxzero-io/lychee-maven-plugin/commit/931657391dd393a3fcf2640f470db65100f3d0a7))
+* update Apache Maven distribution from 3.10.2 to 3.10.3 ([5df62bb](https://github.com/fluxzero-io/lychee-maven-plugin/commit/5df62bbd82ce4ae87ebc521bf003ba186bd4075f))
+* update googleapis/release-please-action from v5.0.0 to v5.0.4 ([e91cfbe](https://github.com/fluxzero-io/lychee-maven-plugin/commit/e91cfbe5e0dc1c0bb5cf02be578fdf6a933651ab))
+* update org.apache.maven:maven-core, org.apache.maven:maven-plugin-api, org.apache.maven:maven-settings from 3.10.2 to 3.10.3 ([0de6489](https://github.com/fluxzero-io/lychee-maven-plugin/commit/0de6489e6b9882462074d566c456e3b417940832))
+* update org.apache.maven.plugins:maven-antrun-plugin from 3.1.0 to 3.2.0 ([545b215](https://github.com/fluxzero-io/lychee-maven-plugin/commit/545b215b0bd6eed200fda44fd109bc70e32385e0))
+* update org.apache.maven.plugins:maven-source-plugin from 3.4.0 to 3.5.0 ([ab96ff0](https://github.com/fluxzero-io/lychee-maven-plugin/commit/ab96ff0e9fe5e5eff30a18dbd167032d75c237d8))
+* update org.apache.maven.plugins:maven-surefire-plugin from 3.6.1 to 3.7.0 ([9f0dabc](https://github.com/fluxzero-io/lychee-maven-plugin/commit/9f0dabcf698a826c4da9370be5c281e0ae05eede))
+* update org.codehaus.plexus:plexus-utils from 4.2.0 to 4.3.0 ([106d479](https://github.com/fluxzero-io/lychee-maven-plugin/commit/106d4793fd5462b2c74f0c760c60403d72f8a182))
+
 ## [0.2.33](https://github.com/fluxzero-io/lychee-maven-plugin/compare/lychee-maven-plugin-v0.2.32...lychee-maven-plugin-v0.2.33) (2026-11-23)
 
 
