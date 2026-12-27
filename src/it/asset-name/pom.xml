@@ -3,6 +3,7 @@
   <groupId>it</groupId>
   <artifactId>asset-name</artifactId>
   <version>0.2.34-SNAPSHOT</version>
+  <packaging>pom</packaging>
   <build>
     <plugins>
       <plugin>

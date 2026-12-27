@@ -169,11 +169,16 @@
         <configuration>
           <cloneProjectsTo>${project.build.directory}/it</cloneProjectsTo>
           <localRepositoryPath>${project.build.directory}/it-repo</localRepositoryPath>
+          <!-- Use the staged plugin and read existing dependencies from the outer build. -->
+          <properties>
+            <maven.repo.local.tail>${settings.localRepository}</maven.repo.local.tail>
+          </properties>
           <projectsDirectory>${project.basedir}/src/it</projectsDirectory>
           <pomIncludes>
             <pomInclude>*/pom.xml</pomInclude>
           </pomIncludes>
           <goals>
+            <goal>--offline</goal>
             <goal>verify</goal>
           </goals>
           <streamLogs>true</streamLogs>
