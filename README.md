@@ -144,7 +144,10 @@ link to fail, and verifies that the plugin JAR and POM came from Packages.
 ./mvnw verify
 ```
 
-The invoker suite covers all plugin configuration parameters with real Maven builds (successful and expected-failure scenarios).
+The Invoker suite runs `verify` offline on POM projects. It installs the plugin in
+`target/it-repo` and reads dependencies from the outer build's local repository.
+Fixtures use local scripts or a loopback address. Each expected failure has a
+verification script to distinguish the intended outcome from a build failure.
 
 ## Notes
 
