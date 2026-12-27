@@ -113,7 +113,7 @@ This generates standard Maven Plugin documentation from descriptors in `target/s
 - CI workflow: `.github/workflows/ci.yml` (`verify` + `site`)
 - Site publish workflow: `.github/workflows/pages.yml` (publishes Maven site to GitHub Pages)
 - Automated versioning/releases: `.github/workflows/release-please.yml` (creates release PRs, tags and GitHub releases)
-- Bot PR automerge: `.github/workflows/bot-auto-merge.yml` (enables automerge for `dependabot[bot]` and `release-please[bot]`)
+- Release PR automerge: `.github/workflows/bot-auto-merge.yml` (only for the release branch updated by `fluxzero-bot[bot]` after required checks pass)
 - Publish workflow: `.github/workflows/release.yml` (publishes signed release tags to Fluxzero Packages)
 - Dependabot updates: `.github/dependabot.yml` (Maven + GitHub Actions)
 - Artifact signing expects repository secrets:
