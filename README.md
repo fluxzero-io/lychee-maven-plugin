@@ -128,11 +128,14 @@ This generates standard Maven Plugin documentation from descriptors in `target/s
 Verify a published release with an independent Maven project and an empty cache:
 
 ```bash
-bash .github/scripts/verify-packages-consumer.sh 0.2.15
+bash .github/scripts/verify-packages-consumer.sh 0.2.34
 ```
 
-This runs the actual lychee binary, checks a valid local link, requires a broken
-link to fail, and verifies that the plugin JAR and POM came from Packages.
+The consumer resolves the plugin JAR and POM exclusively from Packages.
+Maven Central supplies third-party dependencies. The real lychee binary must
+accept a valid local link and reject a broken one. PRs changing the Maven wrapper,
+Maven configuration or consumer script run this check against the release recorded
+on the base branch. Running the script separately never republishes a release.
 
 ## Testing
 

@@ -26,12 +26,22 @@ cat > "$consumer/pom.xml" <<XML
 XML
 printf '# Target\n' > "$consumer/target.md"
 printf '[Valid link](target.md)\n' > "$consumer/README.md"
-args=(-B -ntp -s "$consumer/settings.xml" -Dmaven.repo.local="$consumer/repository" -f "$consumer/pom.xml" "io.fluxzero:lychee-maven-plugin:$version:check")
-"$root/mvnw" "${args[@]}" | tee "$consumer/valid.log"
+# Restrict resolution at the source. Central can supply dependencies, but never the plugin.
+mkdir "$consumer/filters"
+printf '%s\n' '*' '!io.fluxzero' > "$consumer/filters/groupId-central.txt"
+printf '%s\n' 'io.fluxzero' > "$consumer/filters/groupId-fluxzero-plugins.txt"
+args=(-B -ntp -itr -s "$consumer/settings.xml" -gs "$consumer/settings.xml"
+      -Dmaven.repo.local="$consumer/repository"
+      -Daether.remoteRepositoryFilter.groupId=true
+      -Daether.remoteRepositoryFilter.groupId.basedir="$consumer/filters"
+      -f "$consumer/pom.xml" "io.fluxzero:lychee-maven-plugin:$version:check")
+"$root/mvnw" "${args[@]}"
 artifact="$consumer/repository/io/fluxzero/lychee-maven-plugin/$version"
-for extension in jar pom; do
-  grep -F "lychee-maven-plugin-$version.$extension>fluxzero-plugins=" "$artifact/_remote.repositories"
-done
+# Maven may proceed with a missing POM.
+if [[ ! -s "$artifact/lychee-maven-plugin-$version.pom" ]]; then
+  echo "Missing POM for lychee-maven-plugin $version from $repository_url" >&2
+  exit 1
+fi
 unzip -p "$artifact/lychee-maven-plugin-$version.jar" META-INF/maven/plugin.xml | grep '<goal>check</goal>'
 printf '[Broken link](does-not-exist.md)\n' > "$consumer/README.md"
 if "$root/mvnw" "${args[@]}" > "$consumer/broken.log" 2>&1; then
@@ -39,6 +49,8 @@ if "$root/mvnw" "${args[@]}" > "$consumer/broken.log" 2>&1; then
   echo 'Broken link unexpectedly passed' >&2
   exit 1
 fi
-grep 'does-not-exist.md' "$consumer/broken.log"
-grep 'lychee reported broken links' "$consumer/broken.log"
+if ! grep -F 'does-not-exist.md' "$consumer/broken.log" || ! grep -F 'lychee reported broken links' "$consumer/broken.log"; then
+  cat "$consumer/broken.log" >&2
+  exit 1
+fi
 echo "Verified $version from Fluxzero Packages: valid link passes, broken link fails."
