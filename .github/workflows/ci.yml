@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
 
       - name: Set up Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -26,6 +28,17 @@ jobs:
 
       - name: Build, unit+integration tests, package
         run: ./mvnw -B verify
+
+      - name: Check the published plugin when the Maven wrapper or consumer changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- mvnw .mvn .github/scripts/verify-packages-consumer.sh; then
+            exit 0
+          fi
+          version=$(git show "$BASE_SHA:.release-please-manifest.json" | jq -er '.["."]')
+          bash .github/scripts/verify-packages-consumer.sh "$version"
 
       - name: Generate site
         run: ./mvnw -B site
