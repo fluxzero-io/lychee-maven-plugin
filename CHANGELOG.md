@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.35](https://github.com/fluxzero-io/lychee-maven-plugin/compare/lychee-maven-plugin-v0.2.34...lychee-maven-plugin-v0.2.35) (2026-12-29)
+
+
+### Dependencies
+
+* update org.apache.maven.plugins:maven-enforcer-plugin from 3.7.0 to 3.8.0 ([31e8996](https://github.com/fluxzero-io/lychee-maven-plugin/commit/31e8996a7067d02eda74ca05d25dbad6ddff8627))
+
 ## [0.2.34](https://github.com/fluxzero-io/lychee-maven-plugin/compare/lychee-maven-plugin-v0.2.33...lychee-maven-plugin-v0.2.34) (2026-12-27)
 
 
