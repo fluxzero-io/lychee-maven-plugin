@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.36](https://github.com/fluxzero-io/lychee-maven-plugin/compare/lychee-maven-plugin-v0.2.35...lychee-maven-plugin-v0.2.36) (2026-12-30)
+
+
+### Dependencies
+
+* update org.apache.maven.plugins:maven-invoker-plugin from 3.10.1 to 3.11.0 ([7ce59d3](https://github.com/fluxzero-io/lychee-maven-plugin/commit/7ce59d33b54dc492f5b0e5dad082ae43d5bfec62))
+
 ## [0.2.35](https://github.com/fluxzero-io/lychee-maven-plugin/compare/lychee-maven-plugin-v0.2.34...lychee-maven-plugin-v0.2.35) (2026-12-29)
 
 
