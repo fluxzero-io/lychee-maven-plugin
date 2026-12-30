@@ -1,5 +1,0 @@
-version: 1
-defaults:
-  ecosystems:
-  - maven
-  - github-actions
